@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tabby Fraud Demo</title>
+<meta name="claude:search" content="A sales-engineering work sample pitching an agentic fraud and AML platform to a Gulf buy-now-pay-later and wallet company. Viewers replay a five-agent investigation on a dark product console with a live fraud-ring graph, turn a plain-language rule into logic with a simulated backtest, browse capabilities mapped to each licence, and size the business case with sliders. Clean white SaaS layout with bordered cards, icon tiles and small monospace section labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: SE solution design in the clean, card-based look of a modern fraud SaaS site, as the user asked
+   IDEA a product site's menu and demo console, rebuilt around one prospect
+   PICTURE the dark investigation console with the live fraud-ring graph
+   COLOUR white ground, near-black ink, hairline borders, pale blue panel, dark console, orange-red for fraud, blue for systems
+   TYPE Inter + IBM Plex Mono for small section labels
+   LAYOUT laptop: headline left with key figures right, console full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e13);--ink:light-dark(#0b0d12,#eef1f5);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e4e7ec,#262c36);--soft:light-dark(#f6f7f9,#12161d);--blue:light-dark(#2f5bff,#7d9bff);--fraud:#ff5a36;--tint:light-dark(#e6edfb,#151c2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,54px)}h2{font-size:clamp(26px,3vw,38px);margin-bottom:12px}
+h3{font-size:16px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+.lab{font:500 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:13px}.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--bg);border-radius:999px;cursor:pointer;font-weight:500}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.tile{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#0b0d12;flex:none}
+.tile svg{width:16px;height:16px}
+.nav{display:flex;gap:22px;font-size:15px}.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 0}.nav a:hover{color:var(--blue)}
+.note{border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--mute);padding:8px max(5vw,16px)}
+</style>
+<header class="top"><div class="in">
+  <div class="brand"><span class="tile"><svg viewBox="0 0 16 16"><path d="M8 1.5 14 4.5v4c0 3-2.6 5.3-6 6-3.4-.7-6-3-6-6v-4z" fill="none" stroke="#7d9bff" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="#ff5a36"/></svg></span>Agentic risk for Tabby<span class="mute small" style="font-weight:400">Work sample by Abraham</span></div>
+  <nav class="nav scroll"><a href="#demo">Demo</a><a href="#fit">Coverage</a><a href="#rules">Rules</a><a href="#flow">Integration</a><a href="#roi">Business case</a><a href="#pilot">Pilot</a></nav>
+</div></header>
+<div class="note">Independent candidate work sample. Not produced, reviewed or endorsed by Sardine or Tabby. Investigation scenarios and figures are hypothetical; public facts about Tabby link to their sources.</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px 48px;align-items:end;margin-bottom:28px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{padding:16px;border-left:1px solid var(--line)}.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:clamp(20px,2.1vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kpi span{display:block}
+.kpi span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.console{--pb:#0c0f14;--pl:#232a35;--pt:#e9edf3;--pm:#8d97a8;background:var(--pb);color:var(--pt);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+.pane{background:#11151c;border:1px solid var(--pl);border-radius:12px;padding:16px}
+.prompt{font-size:15px;margin-bottom:16px}.prompt span{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pm);margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--pl);opacity:.4;transition:opacity .3s}
+.steps li.done,.steps li.now{opacity:1}
+.steps .pill{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--pl);background:#171c25}
+.steps li.now .pill{border-color:var(--fraud)}.steps li.done .pill{border-color:#3a4a6b}
+.steps .tx{grid-column:1/-1;font-size:14px;color:var(--pm)}
+.console button{background:transparent;color:var(--pt);border-color:var(--pl)}.console button:hover{border-color:var(--pt)}
+.console button.pri{background:#f3f5f8;color:#0b0d12;border-color:#f3f5f8}
+.gpane{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ghead{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--pl);font-size:14px}
+.fig{position:relative;min-height:400px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:#11151c;stroke-width:4px;font:12px Inter,sans-serif;fill:#e9edf3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-top:1px solid var(--pl);font-size:13px;color:var(--pm)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.detail{padding:12px 16px;border-top:1px solid var(--pl);font-size:14px;min-height:70px}.detail .m{color:var(--pm)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.console{grid-template-columns:minmax(0,1fr)}.gpane{order:-1}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi{border-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}}
+</style>
+<section class="band" id="demo"><div class="in">
+  <div class="hero">
+    <div>
+      <span class="lab">Agentic fraud ops · live demo</span>
+      <h1 id="title">Wallet to BNPL to transfer: one ring across three licences</h1>
+      <p class="mute" style="margin-top:14px">Tabby runs BNPL, wallets and money transfers under separate licences. Fraud moves between them. Five agents follow it across all three, from first anomaly to an approved rule.</p>
+    </div>
+    <div class="kpis num">
+      <div class="kpi"><b id="k1">38</b><span>linked accounts</span></div>
+      <div class="kpi"><b id="k2">486,000</b><span id="k2l">AED moved through ring</span></div>
+      <div class="kpi"><b id="k3">34 of 38</b><span>stopped by drafted rule</span></div>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Scenario"></div>
+  <div class="console">
+    <div class="pane">
+      <div class="prompt"><span>Analyst prompt</span><b id="prompt"></b></div>
+      <ol class="steps" id="steps"></ol>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="pri" id="run">Replay investigation</button><button id="skip">Show result</button></div>
+    </div>
+    <div class="pane gpane">
+      <div class="ghead"><b>Connections graph</b><span class="m" style="color:var(--pm)">Hypothetical data</span></div>
+      <div class="fig"><svg id="g" role="img" aria-label="Network graph of linked accounts, devices, merchants or payee accounts, and shared contact points"></svg></div>
+      <div class="legend" id="legend"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+  <p class="small mute" style="margin-top:10px">Agent names follow Sardine's published Agentic Fraud Ops lineup. Steps and outputs are scripted for this demo.</p>
+</div></section>
+
+<style>
+.alt{background:var(--soft);border-block:1px solid var(--line)}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.facts{list-style:none;margin:0;padding:0}.facts li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.facts a{font-size:13px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.menu .card{padding:18px}
+.menu ul{list-style:none;margin:12px 0 0;padding:0}.menu li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}
+.menu li svg{flex:none;width:18px;height:18px;margin-top:2px}
+.plat{grid-column:1/-1;background:var(--tint);border-color:transparent}
+.plat ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0 24px}
+.hd{display:flex;gap:12px;align-items:center}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.menu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="fit"><div class="in">
+  <span class="lab">Why Tabby, why now</span>
+  <div class="why">
+    <div>
+      <h2>Three licences, one fraud picture</h2>
+      <p class="mute">What Tabby says publicly about its own risk, and where an agentic platform fits.</p>
+      <ul class="facts">
+        <li>Operates across the UAE, KSA, Egypt and Kuwait, with BNPL, wallets and money transfers. <a href="https://jobs.global.vc/companies/tabby/jobs/74690531-manager-anti-fraud">Tabby job posting</a></li>
+        <li>Wants one fraud governance framework across BNPL, stored-value and retail-payment licences, with clear audit trails. <a href="https://builtin.com/job/manager-anti-fraud/9210776">Tabby job posting</a></li>
+        <li>Names synthetic identity, first-party fraud, merchant collusion, wallet takeover, mules and wallet-to-BNPL-to-transfer layering as typologies. <a href="https://uae.tanqeeb.com/jobs/view/20912590/sid:">Tabby job posting</a></li>
+        <li>Suspicious transaction reports go through goAML within 24 hours. <a href="https://builtin.com/job/manager-anti-fraud/9210776">Tabby job posting</a></li>
+        <li>Already uses device fingerprinting for account takeover; over 80% of UAE customers are expatriates. <a href="https://fingerprint.com/case-studies/tabby-elevates-risk-accuracy/">Fingerprint case study</a></li>
+      </ul>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.two>.card{padding:20px}
+textarea{width:100%;min-height:100px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+pre{background:#0c0f14;color:#e9edf3;border-radius:10px;padding:14px;font:13px/1.55 "IBM Plex Mono",ui-monospace,monospace;margin:0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 12px}.bar>i{display:block;height:100%;border-radius:6px}
+.log{list-style:none;padding:0;margin:12px 0 0;font-size:14px}.log li{border-top:1px solid var(--line);padding:8px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.presets button{font-weight:400;font-size:14px;text-align:left;border-radius:10px;padding:8px 12px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rules"><div class="in">
+  <span class="lab">Rule assistant</span>
+  <h2>A fraud lead writes the rule in a sentence and signs it off</h2>
+  <p class="mute">Plain language becomes rule logic, tested on history before it touches a customer. Every action is logged for audit.</p>
+  <div class="two">
+    <div class="card">
+      <label for="ruletext"><b>Describe the rule</b></label>
+      <textarea id="ruletext" style="margin-top:8px"></textarea>
+      <div class="presets" id="presets"></div>
+      <button class="pri" id="gen">Generate logic and backtest</button>
+    </div>
+    <div class="card">
+      <b>Generated logic</b>
+      <pre id="logic" style="margin-top:8px"></pre>
+      <div style="margin-top:14px"><b>Backtest, last 30 days</b> <span class="small mute">simulated</span></div>
+      <div class="small" id="bt1"></div><div class="bar"><i id="bb1" style="background:var(--fraud)"></i></div>
+      <div class="small" id="bt2"></div><div class="bar"><i id="bb2" style="background:var(--blue)"></i></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="shadow">Run in shadow mode</button><button id="approve">Send for approval</button><button id="reject">Reject</button></div>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 28px}
+.stn{position:relative;padding:36px 14px 0 0;font-size:14px;color:var(--mute)}
+.stn::before{content:"";position:absolute;top:11px;left:0;right:0;height:3px;background:var(--line)}
+.stn:last-child::before{right:50%}
+.stn::after{content:"";position:absolute;top:2px;left:0;width:21px;height:21px;border-radius:6px;background:#0b0d12;box-shadow:inset 0 0 0 6px #0b0d12,inset 0 0 0 21px var(--blue)}
+.stn.hot::after{box-shadow:inset 0 0 0 6px #0b0d12,inset 0 0 0 21px var(--fraud)}
+.stn b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+@media(max-width:800px){.route{grid-template-columns:minmax(0,1fr)}.stn{padding:0 0 18px 36px}.stn::before{top:0;bottom:0;left:9px;right:auto;width:3px;height:auto}.stn:last-child::before{bottom:50%}.stn::after{top:0}}
+</style>
+<section class="band alt" id="flow"><div class="in">
+  <span class="lab">Integration</span>
+  <h2>One decision layer at every point money moves</h2>
+  <p class="mute">The SDK sits beside Tabby's existing device fingerprinting, adding behaviour, consortium and graph signals, and every held event lands in one case queue.</p>
+  <div class="route">
+    <div class="stn"><b>App and checkout SDK</b>Device and behaviour signals on mobile and web checkout</div>
+    <div class="stn hot"><b>Signup and KYC</b>Synthetic and repeat identities caught before credit is offered</div>
+    <div class="stn hot"><b>BNPL checkout</b>Fraud score alongside the credit decision, per merchant</div>
+    <div class="stn hot"><b>Wallet and transfers</b>Top-ups, logins, new payees and outbound transfers</div>
+    <div class="stn"><b>Case queue and agents</b>Investigations, rules and AML handoff in one place</div>
+  </div>
+  <div class="card" style="padding:18px">
+    <div class="cp"><b>Example decision call at outbound transfer</b><button id="copy">Copy JSON</button></div>
+    <pre id="json"></pre>
+    <p class="small mute" style="margin:8px 0 0">Illustrative payload to show the pattern. Field names are not Sardine's published API schema.</p>
+  </div>
+</div></section>
+
+<style>
+.roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.roi>.card{padding:20px}
+.sl{margin-bottom:10px}.sl label{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
+.big{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.parts .row{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:8px 0}.parts .bar{margin:0}
+@media(max-width:800px){.roi{grid-template-columns:minmax(0,1fr)}.parts .row{grid-template-columns:7.5em minmax(0,1fr) auto}}
+</style>
+<section class="band" id="roi"><div class="in">
+  <span class="lab">Business case</span>
+  <h2>Sized live, with Tabby's numbers</h2>
+  <p class="mute">Defaults are placeholders to replace on the call; none are Tabby figures.</p>
+  <div class="roi">
+    <div class="card" id="sliders"></div>
+    <div class="card">
+      <div class="mute small">Estimated monthly value</div>
+      <div class="big num nw" id="total"></div>
+      <div class="mute" id="annual" style="margin:6px 0 16px"></div>
+      <div class="parts" id="parts"></div>
+      <p class="small mute" id="sum" style="margin:14px 0 0"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+.qs{columns:2 22em;column-gap:40px;padding-left:20px;margin:0}.qs li{break-inside:avoid;margin-bottom:10px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+<section class="band alt" id="pilot"><div class="in">
+  <span class="lab">Pilot plan</span>
+  <h2>Eight weeks, with pass or fail criteria agreed first</h2>
+  <p class="mute">Targets are proposals to agree with Tabby, not past results.</p>
+  <div class="card scroll" style="padding:4px 20px">
+  <table class="stack">
+    <thead><tr><th>Phase</th><th>Weeks</th><th>What happens</th><th>Success measure</th></tr></thead>
+    <tbody>
+      <tr><td>Connect</td><td class="nw">1 to 2</td><td>SDK in app beta beside existing fingerprinting; 12 months of wallet, BNPL and transfer history loaded</td><td>Signals on 95%+ of sessions</td></tr>
+      <tr><td>Shadow</td><td class="nw">3 to 6</td><td>Scores and agent-drafted rules run without blocking anyone; weekly review with the anti-fraud team</td><td>Cross-product rings found vs. current controls, review rate under agreed cap</td></tr>
+      <tr><td>Enforce</td><td class="nw">7 to 8</td><td>Approved rules live on wallet top-ups and outbound transfers in the UAE first</td><td>Loss and hours per investigation down; audit trail accepted by compliance</td></tr>
+      <tr><td>Decide</td><td class="nw">End of 8</td><td>Readout to the anti-fraud and risk leadership with Tabby's own numbers</td><td>Go or no-go on KSA and full rollout</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="ask"><div class="in">
+  <span class="lab">Discovery</span>
+  <h2>Questions to settle in the first meeting</h2>
+  <ol class="qs">
+    <li>Where does fraud cost most today: BNPL first-party losses, wallet takeovers or transfer mules?</li>
+    <li>Where does device fingerprinting stop helping, and what do analysts still do by hand?</li>
+    <li>How do BNPL credit decisions and fraud decisions share signals today?</li>
+    <li>What does the path from alert to goAML filing look like, and where does the 24 hours go?</li>
+    <li>Which decisions must stay with a person, and who approves new rules?</li>
+    <li>Do UAE and KSA run one fraud stack or two, and how does the Tweeq integration change that?</li>
+    <li>Which data can a pilot use: checkout events, wallet ledger, payees, merchant onboarding?</li>
+    <li>What result would make the anti-fraud lead call the pilot a success?</li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="in">Built by Abraham as a sales-engineering work sample for a Senior Sales Engineer, MENA application. Sardine product names describe publicly listed capabilities. Not affiliated with or endorsed by Sardine or Tabby. Scenario data is hypothetical.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'AED '+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SC=[
+ {id:'layer',chip:'Cross-product layering',title:'Wallet to BNPL to transfer: one ring across three licences',
+  prompt:'Unauthorised wallet top-ups spiked this week. Where is the money ending up?',
+  acc:38,dev:6,iban:4,addr:3,exp:486000,expL:'moved through ring',caught:34,hub:['Device','Merchant or payee IBAN','Shared phone'],
+  sig:['Card top-up from new device','Same-day BNPL at one merchant','Transfer out within 2 hours','Shared phone number'],
+  steps:[
+   ['Anomaly Detection Agent','Wallet top-ups from cards new to the account are 5.4× normal; 64% come from 6 devices.'],
+   ['Data Analyst Agent','38 accounts top up, buy gift-card-heavy baskets with BNPL at 2 merchants the same day, then transfer out within 2 hours.'],
+   ['Graph Analyst Agent','One cluster spanning all three products: 38 accounts, 6 devices, 2 merchants, 2 payee IBANs.'],
+   ['OSINT Search Agent','Both merchants were onboarded in the last 90 days; one storefront lists a phone number shared by 9 ring accounts.'],
+   ['Rule Assistant Agent','Drafted a cross-product rule. Backtest: 34 of 38 accounts stopped before transfer-out; 0.5% of normal top-ups reviewed.']],
+  rule:'Hold outbound transfers when the account topped up from a new card, made a BNPL purchase at a merchant under 90 days old, and is transferring out within 2 hours'},
+ {id:'ato',chip:'Wallet account takeover',title:'SIM swaps behind 26 wallet takeovers in one night',
+  prompt:'Password resets followed by new payees overnight. Is this one campaign?',
+  acc:26,dev:2,iban:3,addr:2,exp:214000,expL:'wallet balances at risk',caught:23,hub:['Device','Payee IBAN','Ported phone number'],
+  sig:['Recent SIM change','New device','Typing pattern mismatch','Payee added within 24 hours'],
+  steps:[
+   ['Anomaly Detection Agent','Password reset then new payee within 10 minutes is up 4.8× overnight, concentrated between 1 and 4 a.m.'],
+   ['Data Analyst Agent','26 established accounts; 19 had phone numbers ported in the last 48 hours. Typing cadence doesn\'t match each owner.'],
+   ['Graph Analyst Agent','26 customers → 2 attacker devices → 3 payee IBANs added in the last day.'],
+   ['OSINT Search Agent','Payee phone numbers appear in public job-scam ads, suggesting recruited mule accounts.'],
+   ['Rule Assistant Agent','Drafted a payee rule. Backtest: 23 of 26 takeovers held before money moved; 0.7% of normal new-payee transfers reviewed.']],
+  rule:'Hold transfers to a payee added in the last 24 hours when the phone number changed recently, the session is on a new device and the typing pattern does not match the customer'},
+ {id:'merchant',chip:'Merchant collusion',title:'A new merchant approving its own fake shoppers',
+  prompt:'First-instalment defaults jumped at one electronics merchant. Fraud or credit?',
+  acc:41,dev:7,iban:1,addr:3,exp:372000,expL:'BNPL credit extended',caught:37,hub:['Device','Merchant','Shared address'],
+  sig:['Thin-file identity','Device shared with other applicants','First instalment missed','Orders cluster at one merchant'],
+  steps:[
+   ['Anomaly Detection Agent','First-instalment misses at one merchant are 7× the category average since it was onboarded 6 weeks ago.'],
+   ['Data Analyst Agent','41 customers, 85% thin-file, nearly all at maximum basket on their first purchase. This looks like fraud, not credit risk.'],
+   ['Graph Analyst Agent','41 customers → 7 devices → 1 merchant; 3 shared addresses, one matching the merchant\'s registered address.'],
+   ['OSINT Search Agent','The merchant\'s licence address is a residential unit, with no web presence before onboarding.'],
+   ['Rule Assistant Agent','Drafted a merchant rule. Backtest: 37 of 41 orders held; 0.3% of normal checkouts at new merchants reviewed.']],
+  rule:'Hold BNPL approvals at merchants under 60 days old when the device is shared with another applicant in the last 30 days'}
+];
+const LV=[1,1,3,4,5];
+let cur=0,reveal=5,sel=-1,G=null,timers=[],stepState=5;
+
+function rng(seed){let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647}
+function build(sc){
+ const r=rng(sc.id.length*7919+sc.acc*31),N=[],E=[];
+ const hub=(t,n,lv,name)=>{const a=[];for(let i=0;i<n;i++){N.push({t,lv,lab:name+' '+(t==='iban'&&sc.id!=='merchant'&&i>=n/2&&sc.id==='layer'?'IBAN …'+(1000+Math.floor(r()*8999)):(i+1))});a.push(N.length-1)}return a};
+ const D=hub('dev',sc.dev,3,'Device'),I=hub('iban',sc.iban,3,sc.id==='ato'?'Payee':sc.id==='merchant'?'Merchant':'Merchant'),A=hub('addr',sc.addr,4,sc.id==='merchant'?'Address':'Phone');
+ if(sc.id==='layer')I.forEach((k,i)=>{N[k].lab=i<2?'Merchant '+(i+1):'Payee IBAN …'+(2000+i*1371)});
+ for(let i=0;i<sc.acc;i++){
+  const amt=sc.exp/sc.acc*(.7+r()*.6);
+  N.push({t:'acc',ring:true,lv:1,lab:'TB-'+(58210+i*37),age:sc.id==='ato'?400+Math.floor(r()*900):1+Math.floor(r()*40),amt,sigs:sc.sig.filter(()=>r()>.35)});
+  const k=N.length-1;E.push([k,D[i%sc.dev]]);
+  if(sc.iban===1||r()>.25)E.push([k,I[Math.floor(r()*sc.iban)]]);
+  if(r()>.55)E.push([k,A[Math.floor(r()*sc.addr)]]);
+ }
+ for(let i=0;i<10;i++){N.push({t:'acc',ring:false,lv:1,lab:'TB-'+(10340+i*211),age:200+Math.floor(r()*1500),amt:r()*900,sigs:[]});const k=N.length-1;N.push({t:'dev',lv:3,lab:'Device',benign:true});E.push([k,N.length-1])}
+ N.forEach(n=>{n.x=.2+r()*.6;n.y=.2+r()*.6});
+ for(let it=0;it<260;it++){
+  const f=N.map(()=>[0,0]);
+  for(let a=0;a<N.length;a++)for(let b=a+1;b<N.length;b++){let dx=N[a].x-N[b].x,dy=N[a].y-N[b].y,d2=dx*dx+dy*dy+1e-4,k=.00012/d2;f[a][0]+=dx*k;f[a][1]+=dy*k;f[b][0]-=dx*k;f[b][1]-=dy*k}
+  for(const [a,b] of E){const dx=N[b].x-N[a].x,dy=N[b].y-N[a].y,d=Math.hypot(dx,dy)||1e-3,k=(d-.07)*.08;f[a][0]+=dx/d*k;f[a][1]+=dy/d*k;f[b][0]-=dx/d*k;f[b][1]-=dy/d*k}
+  N.forEach((n,i)=>{f[i][0]+=(.5-n.x)*.01;f[i][1]+=(.5-n.y)*.01;n.x+=Math.max(-.03,Math.min(.03,f[i][0]));n.y+=Math.max(-.03,Math.min(.03,f[i][1]))});
+ }
+ const xs=N.map(n=>n.x),ys=N.map(n=>n.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ N.forEach(n=>{n.x=(n.x-x0)/(x1-x0||1);n.y=(n.y-y0)/(y1-y0||1)});
+ return{N,E};
+}
+
+const svg=$('g'),F='#ff5a36',B='#7d9bff',L='#2a3240',BG='#11151c';
+function draw(){
+ if(!G)return;
+ const W=svg.clientWidth,H=svg.clientHeight,m=26,P=n=>[m+n.x*(W-2*m),m+n.y*(H-2*m)];
+ const vis=n=>n.lv<=reveal;let s='';
+ for(const [a,b] of G.E){const A=G.N[a],Bn=G.N[b];if(!vis(A)||!vis(Bn))continue;const p=P(A),q=P(Bn);s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${L}" stroke-width="1.2"/>`}
+ G.N.forEach((n,i)=>{
+  if(!vis(n))return;const[x,y]=P(n),on=i===sel;
+  if(n.t==='acc')s+=`<circle data-i="${i}" cx="${x}" cy="${y}" r="${on?7:5}" fill="${n.ring?F:'#4a5363'}" stroke="${on?'#fff':'none'}" stroke-width="2" style="cursor:pointer"/>`;
+  else if(n.t==='dev')s+=`<rect data-i="${i}" x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="${BG}" stroke="${n.benign?'#4a5363':F}" stroke-width="${on?3:2}" style="cursor:pointer"/>`;
+  else if(n.t==='iban')s+=`<rect data-i="${i}" x="${x-7}" y="${y-7}" width="14" height="14" fill="${B}" transform="rotate(45 ${x} ${y})" stroke="${on?'#fff':'none'}" stroke-width="2" style="cursor:pointer"/>`;
+  else s+=`<circle data-i="${i}" cx="${x}" cy="${y}" r="8" fill="${BG}" stroke="${B}" stroke-width="${on?3.5:2.5}" style="cursor:pointer"/>`;
+ });
+ if(reveal>=5&&W>=520)G.N.forEach(n=>{if(n.t==='iban'){const[x,y]=P(n);s+=`<text x="${x+12}" y="${y+4}">${esc(n.lab)}</text>`}});
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function legend(){const h=SC[cur].hub;$('legend').innerHTML=`<span><i style="background:${F};border-radius:50%"></i>Ring account</span><span><i style="background:#4a5363;border-radius:50%"></i>Normal customer</span><span><i style="border:2px solid ${F};border-radius:2px"></i>${h[0]}</span><span><i style="background:${B};transform:rotate(45deg) scale(.8)"></i>${h[1]}</span><span><i style="border:2px solid ${B};border-radius:50%"></i>${h[2]}</span>`}
+function detail(){
+ const d=$('detail'),sc=SC[cur];
+ if(sel<0||!G){d.innerHTML=`<b>${reveal>=5?'Ring mapped.':'Investigation running…'}</b> <span class="m">Click any node for its record.</span>`;return}
+ const n=G.N[sel],deg=G.E.filter(e=>e.includes(sel)).length;
+ if(n.t==='acc')d.innerHTML=`<b>${esc(n.lab)}</b> · ${n.ring?`<span style="color:${F}">ring member</span>`:'normal customer'} · age <span class="nw">${n.age} days</span> · <span class="nw">${fmt(n.amt)}</span><br><span class="m">${n.sigs.length?'Signals: '+n.sigs.map(esc).join(', '):'No risk signals'}</span>`;
+ else d.innerHTML=`<b>${esc(n.lab)}</b> · linked to ${deg} account${deg===1?'':'s'}<br><span class="m">${n.benign?'Single-owner device, no shared links.':'Shared across ring accounts; candidate for a watch list.'}</span>`;
+}
+svg.addEventListener('click',e=>{const t=e.target.closest('[data-i]');sel=t?+t.dataset.i:-1;draw();detail()});
+
+function steps(){$('steps').innerHTML=SC[cur].steps.map((s,i)=>`<li class="${i<stepState?'done':i===stepState?'now':''}"><span class="pill">${s[0]}</span><span class="tx">${i<=stepState?s[1]:'Waiting'}</span></li>`).join('')}
+function kpis(done){const sc=SC[cur];$('k1').textContent=done?sc.acc:'…';$('k2').textContent=done?sc.exp.toLocaleString('en-US'):'…';$('k2l').textContent='AED '+sc.expL;$('k3').textContent=done?sc.caught+' of '+sc.acc:'…'}
+function finish(){timers.forEach(clearTimeout);timers=[];stepState=5;reveal=5;steps();kpis(true);draw();detail()}
+function run(){
+ timers.forEach(clearTimeout);timers=[];sel=-1;
+ if(reduce){finish();return}
+ stepState=0;reveal=0;steps();kpis(false);draw();detail();
+ timers.push(setTimeout(()=>{reveal=1;draw()},400));
+ SC[cur].steps.forEach((_,i)=>timers.push(setTimeout(()=>{stepState=i+1;reveal=LV[i];steps();draw();detail();if(i===4)finish()},(i+1)*1100)));
+}
+function pick(i){
+ cur=i;sel=-1;const sc=SC[i];G=build(sc);
+ $('title').textContent=sc.title;$('prompt').textContent=sc.prompt;
+ $('chips').innerHTML=SC.map((s,j)=>`<button class="chip" aria-pressed="${j===i}" data-j="${j}">${s.chip}</button>`).join('');
+ legend();$('ruletext').value=sc.rule;gen();$('json').textContent=json();
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){pick(+b.dataset.j);run()}});
+$('run').onclick=run;$('skip').onclick=finish;
+
+/* capability menu, grouped by Tabby licence */
+const ic={id:'<path d="M3 3h12v12H3z M6 7h6 M6 10h4" fill="none" stroke="currentColor" stroke-width="1.4"/>',sh:'<path d="M9 2 15 4.5v4c0 3.3-2.6 5.8-6 6.5-3.4-.7-6-3.2-6-6.5v-4z" fill="none" stroke="currentColor" stroke-width="1.4"/>',dv:'<rect x="5" y="2" width="8" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>',gr:'<circle cx="4" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 8l6-3M6 10l6 3" stroke="currentColor" stroke-width="1.4"/>',tx:'<path d="M3 6h10l-3-3M15 12H5l3 3" fill="none" stroke="currentColor" stroke-width="1.4"/>',ag:'<path d="M9 2v3M9 13v3M2 9h3M13 9h3M4 4l2 2M12 12l2 2M4 14l2-2M12 6l2-2" stroke="currentColor" stroke-width="1.4"/>'};
+const MENU=[
+ ['BNPL · finance licence','#2f5bff',[['id','Identity Verification','Synthetic and repeat identities at signup'],['ag','Credit Underwriting','Fraud signals beside the credit decision'],['sh','Merchant Monitoring','Collusive and newly onboarded merchants'],['sh','Policy Abuse','Promo and first-purchase abuse']]],
+ ['Wallet · stored value','#ff5a36',[['sh','Account Takeovers','SIM swap and credential takeover'],['dv','Device & Behavior','Typing, navigation and device intelligence'],['tx','Payment Fraud','Card top-ups and unauthorised funding']]],
+ ['Transfers · retail payments','#16a37a',[['ag','Agentic AML Ops','Alert review and case narratives'],['tx','Transaction Monitoring','Mules, structuring, fan-in and fan-out'],['id','Sanctions Screening','Payees and counterparties'],['gr','Case Management','One queue with evidence for filing']]]
+];
+const PLAT=[['ag','Agentic Fraud Ops'],['gr','Connections Graph'],['sh','Rules Engine'],['dv','Consortium Data'],['tx','Workflow Automation'],['id','Machine Learning']];
+const li=(it)=>`<li><svg viewBox="0 0 18 18">${ic[it[0]]}</svg><span><b style="font-weight:500">${it[1]}</b>${it[2]?`<br><span class="small mute">${it[2]}</span>`:''}</span></li>`;
+$('menu').innerHTML=MENU.map(g=>`<div class="card"><div class="hd"><span class="tile"><svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="2" fill="${g[1]}"/></svg></span><span class="lab" style="margin:0">${g[0]}</span></div><ul>${g[2].map(li).join('')}</ul></div>`).join('')
+ +`<div class="card plat"><div class="hd"><span class="tile"><svg viewBox="0 0 16 16"><path d="M8 2 14 5 8 8 2 5zM2 8l6 3 6-3M2 11l6 3 6-3" fill="none" stroke="#7d9bff" stroke-width="1.3"/></svg></span><span class="lab" style="margin:0">Shared across all three</span></div><ul>${PLAT.map(li).join('')}</ul></div>`;
+
+/* rule assistant */
+const PRE=['Review any wallet that changes its phone number and adds a payee on the same day','Block signups from emulators that apply for BNPL within 1 hour','Flag top-ups over AED 2,000 from cards first seen in the last 7 days'];
+$('presets').innerHTML=PRE.map((p,i)=>`<button data-p="${i}">${p}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){$('ruletext').value=PRE[+b.dataset.p];gen()}});
+function gen(){
+ const t=$('ruletext').value.toLowerCase(),c=[],nums=[...t.matchAll(/(\d[\d,]*)/g)].map(m=>+m[1].replace(/,/g,''));
+ let ni=0;const nx=d=>nums[ni++]??d;
+ if(/top.?up/.test(t))c.push("event.type = 'wallet_topup'");
+ if(/bnpl|checkout|approval|apply/.test(t))c.push("event.type IN ('bnpl_application','bnpl_checkout')");
+ if(/transfer|payee|cash.?out|outbound/.test(t))c.push("event.type IN ('p2p_transfer','bank_transfer')");
+ if(/new card|cards? first seen/.test(t))c.push(`card.first_seen_days < ${nx(7)}`);
+ if(/merchants? under \d+ days/.test(t))c.push(`merchant.age_days < ${nx(60)}`);
+ if(/over aed|above aed/.test(t))c.push(`event.amount_aed > ${nx(2000)}`);
+ if(/shared with another applicant|device is shared/.test(t))c.push(`device.linked_applicants(window='${nx(30)}d') > 1`);
+ if(/within \d+ hours?/.test(t))c.push(`account.minutes_since_last_topup < ${60*nx(2)}`);
+ if(/added in the last|adds a payee|new payee/.test(t))c.push("payee.added_within('24h')");
+ if(/phone number|sim/.test(t))c.push("account.phone_changed_within('48h')");
+ if(/new device/.test(t))c.push('session.device.first_seen_for_account = true');
+ if(/emulator/.test(t))c.push('device.is_emulator = true');
+ if(/typing|behaviou?r/.test(t))c.push('session.behavior.matches_owner = false');
+ const act=/block/.test(t)?'BLOCK':/hold/.test(t)?'HOLD_FOR_REVIEW':'FLAG';
+ if(!c.length){$('logic').textContent='No condition found yet. Name an event (top-up, BNPL, transfer) and a threshold.';$('bt1').textContent=$('bt2').textContent='';$('bb1').style.width=$('bb2').style.width='0';return}
+ $('logic').textContent='WHEN '+c.join('\n AND ')+'\nTHEN '+act+'\nMODE shadow  -- needs approval to enforce';
+ const sc=SC[cur],k=Math.min(.97,sc.caught/sc.acc-.1+c.length*.04),fp=Math.max(.2,1.6-c.length*.35),hit=Math.round(sc.acc*k);
+ $('bt1').textContent=`Ring accounts stopped: ${hit} of ${sc.acc} (${Math.round(k*100)}%)`;$('bb1').style.width=k*100+'%';
+ $('bt2').textContent=`Normal events sent to review: ${fp.toFixed(1)}%`;$('bb2').style.width=Math.min(100,fp*20)+'%';
+}
+$('gen').onclick=gen;
+function log(msg){const l=document.createElement('li');l.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+msg;$('log').prepend(l)}
+$('shadow').onclick=()=>log('Rule running in shadow mode; no customers affected');
+$('approve').onclick=()=>log('Sent to anti-fraud lead for approval with backtest attached');
+$('reject').onclick=()=>log('Rule rejected by analyst; reason recorded');
+log('Rule drafted by Rule Assistant Agent');
+
+function json(){const sc=SC[cur];return JSON.stringify({request:{event:'bank_transfer',customer_id:'TB-58210',session_key:'sess_7f2c…',amount:{value:24500,currency:'AED'},payee:{added_hours_ago:3}},response:{level:'high',action:'hold_for_review',reasons:sc.sig.slice(0,3),linked_accounts:sc.acc,products_touched:['wallet','bnpl','transfer'],case_id:'CASE-2026-1184'}},null,2)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy blocked'}setTimeout(()=>$('copy').textContent='Copy JSON',1500)};
+
+/* ROI */
+const SL=[['loss','Monthly fraud losses across products',200000,6000000,100000,1500000,v=>fmt(v)],['stop','Losses stopped by new controls',20,90,5,45,v=>v+'%'],['hrs','Analyst hours on investigations per week',20,800,10,200,v=>v+' h'],['save','Investigation time saved by agents',10,80,5,50,v=>v+'%'],['rate','Loaded cost per analyst hour',60,400,10,150,v=>fmt(v)],['rev','Good customers wrongly declined per month',0,5000,100,800,v=>v.toLocaleString('en-US')]];
+$('sliders').innerHTML=SL.map(s=>`<div class="sl"><label for="s_${s[0]}"><span>${s[1]}</span><b class="nw num" id="v_${s[0]}"></b></label><input type="range" id="s_${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="${s[5]}"></div>`).join('');
+function roi(){
+ const v={};SL.forEach(s=>{v[s[0]]=+$('s_'+s[0]).value;$('v_'+s[0]).textContent=s[6](v[s[0]])});
+ const a=v.loss*v.stop/100,b=v.hrs*4.33*v.save/100*v.rate,c=v.rev*0.3*45,tot=a+b+c;
+ $('total').textContent=fmt(tot);$('annual').textContent=fmt(tot*12)+' a year';
+ $('parts').innerHTML=[['Fraud loss avoided',a,'var(--fraud)'],['Analyst time freed',b,'var(--blue)'],['Good customers kept',c,'var(--ink)']].map(p=>`<div class="row"><span>${p[0]}</span><div class="bar"><i style="width:${tot?p[1]/tot*100:0}%;background:${p[2]}"></i></div><b class="nw num">${fmt(p[1])}</b></div>`).join('');
+ $('sum').textContent=`Losses × stop rate = ${fmt(a)}. Hours × 4.33 weeks × time saved × hourly cost = ${fmt(b)}. Declines × 30% won back × AED 45 margin each = ${fmt(c)}. Platform fees not included.`;
+}
+$('sliders').addEventListener('input',roi);roi();
+
+pick(0);finish();
+}
+</script>
+</body>
+</html>
