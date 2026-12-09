@@ -2,7 +2,7 @@
 
 A one-page interactive demo I built for my application to the **Senior Sales Engineer, MENA** role at Sardine. It shows how I'd run a first technical meeting with a Gulf BNPL and wallet prospect, using Tabby as the example because its fraud challenges are well documented in public sources.
 
-**Live demo:** https://abraham-demos.github.io
+**Live demo:** https://abraham-demos.github.io/sardine
 
 ## What's in it
 
