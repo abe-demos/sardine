@@ -57,7 +57,8 @@ a{color:var(--blue)}
 <div class="note">Independent candidate work sample. Not produced, reviewed or endorsed by Sardine or Tabby. Investigation scenarios and figures are hypothetical; public facts about Tabby link to their sources.</div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px 48px;align-items:end;margin-bottom:28px}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px 48px;align-items:center;margin-bottom:28px}
+.ht{grid-column:1/-1}.ht h1{max-width:30ch}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .kpi{padding:16px;border-left:1px solid var(--line)}.kpi:first-child{border-left:0}
 .kpi b{display:block;font-size:clamp(20px,2.1vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
@@ -88,11 +89,11 @@ a{color:var(--blue)}
 </style>
 <section class="band" id="demo"><div class="in">
   <div class="hero">
-    <div>
+    <div class="ht">
       <span class="lab">Agentic fraud ops · live demo</span>
       <h1 id="title">Wallet to BNPL to transfer: one ring across three licences</h1>
-      <p class="mute" style="margin-top:14px">Tabby runs BNPL, wallets and money transfers under separate licences. Fraud moves between them. Five agents follow it across all three, from first anomaly to an approved rule.</p>
     </div>
+    <p class="mute" style="margin:0">Tabby runs BNPL, wallets and money transfers under separate licences. Fraud moves between them. Five agents follow it across all three, from first anomaly to an approved rule.</p>
     <div class="kpis num">
       <div class="kpi"><b id="k1">38</b><span>linked accounts</span></div>
       <div class="kpi"><b id="k2">486,000</b><span id="k2l">AED moved through ring</span></div>
